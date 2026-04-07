@@ -117,24 +117,111 @@ insert into takes1 values('1292303', 'C102-01', 'C');
 insert into takes1 values('1292303', 'C103-02', 'B+');
 insert into takes1 values('1292303', 'C501-01', 'A+');
 
+SELECT * FROM tab
+purge recyclebin;
+SELECT * FROM tab;
+FROM department1
 
+SELECT * FROM student1
 
+UPDATE STUDENT1
+SET YEAR = YEAR+1
 
+SELECT * FROM student1
 
+UPDATE STUDENT1 
+SET YEAR = YEAR-1
 
+SELECT * FROM professor1
+WHERE name='고희석'
 
+UPDATE PROFESSOR1 
+SET POSITION='부교수', dept_id='920'
+WHERE name='고희석'
 
+SELECT * FROM professor1
+WHERE name='김태석'
 
+DELETE FROM professor1
+WHERE name='김태석'
 
+SELECT name,2026-YEAR_EMP  FROM professor1
 
+INSERT INTO STUDENT1 
+values('1292002','900305*1730021','김현정',3,'서울','921')
 
+SELECT name, dept_id
+FROM student1, DEPARTMENT1
+WHERE student1.dept_id=department1.DEPT_ID 
 
+SELECT student1.name, student1.stu_id, department1.dept_name 
+FROM STUDENT1, department1 
+WHERE student1.dept_id=department1.DEPT_ID 
 
+SELECT student1.stu_id, student1.NAME 
+FROM student1, DEPARTMENT1
+WHERE student1.dept_id=department1.DEPT_ID AND
+	student1.YEAR=3 AND 
+	department1.dept_name='컴퓨터공학과'
 
+select 	name, stu_id
+from 	student1
+where 	year = 3 or year = 4
+order by 	name, stu_id
 
+select 	name, stu_id
+from 	student1
+where 	year = 3 or year = 4
+order by 	name desc, stu_id
 
+select 	student1.name, department1.dept_name
+from 	student1, department1
+where 	student1.dept_id = department1.dept_id
 
+SELECT s.ADDRESS 
+FROM STUDENT1 s  
+WHERE name='김광식'
 
+SELECT s2.name
+FROM STUDENT1 s ,STUDENT1 s2 
+WHERE s.ADDRESS  = s2.ADDRESS 
+AND s.name='김광식'
+
+select 	name 이름, position 직위, 2012-year_emp 재직연수
+from 	professor1
+
+SELECT * FROM STUDENT1 s WHERE name LIKE '김%'
+
+SELECT * FROM STUDENT1 s 
+WHERE resident_id LIKE '%*2%' OR RESIDENT_ID LIKE '%*4%'
+
+SELECT name FROM STUDENT1 s 
+UNION all
+SELECT name FROM PROFESSOR1 p 
+
+SELECT s.stu_id
+FROM STUDENT1 s ,DEPARTMENT1 d ,TAKES1 t 
+WHERE s.DEPT_ID = d.DEPT_ID and
+	t.STU_ID = s.STU_ID  AND 
+	dept_name='컴퓨터공학과'AND grade='A+'
+	
+SELECT stu_id
+FROM STUDENT1 s ,DEPARTMENT1 d 
+WHERE s.DEPT_ID =d.DEPT_ID AND dept_name='컴퓨터공학과'
+intersect
+SELECT stu_id
+FROM takes1
+WHERE grade='A+'
+
+SELECT stu_id FROM STUDENT1 s ,DEPARTMENT1 d     --301,303,305
+WHERE s.DEPT_ID =d.DEPT_ID  AND dept_name='산업공학과'
+MINUS
+SELECT stu_id FROM takes1                        --303,003,001
+WHERE grade='A+'                                 --301,305
+
+SELECT title, credit, YEAR, semester, c.DIVISION 
+FROM course1, CLASS1 c 
+WHERE course1.course_id=c.course_id
 
 
 
