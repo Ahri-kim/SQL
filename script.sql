@@ -223,11 +223,139 @@ SELECT title, credit, YEAR, semester, c.DIVISION
 FROM course1, CLASS1 c 
 WHERE course1.course_id=c.course_id
 
+SELECT * FROM CLASS1 c
 
+SELECT * FROM COURSE1 
 
+SELECT title, credit, YEAR, semester
+FROM COURSE1 c LEFT OUTER JOIN CLASS1 c2 
+using(course_id)
 
+SELECT title, credit, YEAR, semester
+FROM course1 RIGHT OUTER JOIN CLASS1 c 
+using(course_id)
 
+SELECT title, credit, YEAR, semester
+FROM course1, CLASS1 c 
+WHERE course1.course_id(+) = c.COURSE_ID 
 
+SELECT count(*)
+FROM STUDENT1 s 
+WHERE YEAR=3
+
+SELECT count(comm) FROM EMP e
+
+SELECT count(DISTINCT dept_id)
+FROM student1
+
+SELECT count(*)
+FROM STUDENT1 s ,DEPARTMENT1 d 
+WHERE s.DEPT_ID =d.DEPT_ID  AND d.DEPT_NAME ='컴퓨터공학과'
+
+SELECT sum(2026-year_emp)
+FROM PROFESSOR1 p 
+
+INSERT INTO PROFESSOR1 
+   values('92302','750728*1102458','김태석',923,'교수',1999);
+
+SELECT * FROM EMP e 
+
+SELECT * FROM DEPT d 
+
+SELECT ename, dname, loc
+from 	emp , DEPT d 
+WHERE emp.DEPTNO =d.DEPTNO AND ename ='SMITH'
+
+SELECT sum(sal) FROM EMP e 
+WHERE job='ANALYST'
+
+SELECT sum(sal)
+FROM emp,DEPT d 
+WHERE emp.deptno = d.DEPTNO AND dname='RESEARCH'
+
+SELECT avg(2026-year_emp)
+FROM PROFESSOR1 p 
+
+SELECT max(sal), count(sal), min(sal),avg(sal)
+FROM EMP e ,DEPT d 
+WHERE e.DEPTNO =d.DEPTNO  AND dname='ACCOUNTING'
+
+SELECT dept_id,count(*)
+FROM STUDENT1 s 
+GROUP BY DEPT_ID 
+
+SELECT dept_name,count(*)
+FROM STUDENT1 s ,DEPARTMENT1 d 
+WHERE s.DEPT_ID =d.DEPT_ID 
+GROUP BY dept_name
+
+select 	dname, count(*), avg(sal), max(sal), min(sal)
+from 	emp e, dept d
+where 	e.deptno = d.deptno
+group by 	dname
+
+SELECT dept_name,count(*), avg(2026-year_emp),max(2026-year_emp)
+FROM PROFESSOR1 p ,DEPARTMENT1 d 
+WHERE p.DEPT_ID =d.DEPT_ID 
+GROUP BY dept_name
+
+SELECT dept_name,count(*),avg(2012-year_emp),max(2012-year_emp)
+FROM PROFESSOR1 p ,DEPARTMENT1 d 
+WHERE p.DEPT_ID =d.DEPT_ID 
+GROUP BY DEPT_NAME 
+HAVING avg(2012-year_emp)>= 10
+
+SELECT dname,count(*),avg(sal),max(sal),min(sal)
+FROM EMP e 
+JOIN DEPT d 
+ON e.DEPTNO =d.DEPTNO 
+GROUP BY d.DNAME 
+HAVING count(*)>=5
+
+SELECT * FROM EMP e WHERE e.COMM IS null
+
+SELECT * FROM EMP e WHERE e.COMM IS not null
+
+SELECT * FROM emp WHERE comm <> 500
+
+SELECT count(comm) FROM emp
+
+SELECT title FROM COURSE1 c 
+WHERE course_id IN (
+	SELECT DISTINCT COURSE_ID 
+	FROM CLASS1 c2 
+	WHERE classroom='301호')
+	
+SELECT DISTINCT title
+FROM COURSE1 c ,CLASS1 c2 
+WHERE c.COURSE_ID =c2.COURSE_ID AND 
+	classroom='301호'
+
+SELECT title 
+FROM COURSE1 c 
+WHERE course_id NOT IN 
+				(SELECT DISTINCT COURSE_ID 
+				FROM CLASS1 c2
+				WHERE YEAR=2012and semester=2)
+				
+CREATE OR replace VIEW v_takes1 AS 
+	SELECT stu_id,class_id
+	FROM TAKES1 t 
+
+SELECT * FROM V_TAKES1 vt 
+
+create or replace VIEW cs_student1 as
+	select 	s.stu_id, s.resident_id, s.name, s.year, s.address, s.dept_id
+	from 	student1, department1
+	where 	s.dept_id = d.dept_id and 
+		d.dept_name = '컴퓨터공학과'
+ 
+CREATE OR REPLACE VIEW V_akes1 AS
+	SELECT stu_id, class_id
+	FROM takes1
+	WITH READ ONLY;
+
+SELECT * FROM CLASS1 c 
 
 
 
