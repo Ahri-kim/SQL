@@ -357,6 +357,118 @@ CREATE OR REPLACE VIEW V_akes1 AS
 
 SELECT * FROM CLASS1 c 
 
+SELECT deptno AS 부서코드, dname AS 부서명, loc AS 지역2 FROM dept;
+
+SELECT empno, ename ||'('|| job ||')' employee2 FROM emp;
+
+SELECT ename, round(sal/12, 1), trunc(sal/12, 1)02 FROM emp;
+
+SELECT ename, HIREDATE, to_number(to_char(HIREDATE,'YYYY'))입사년도,
+to_number(to_char(HIREDATE,'MM'))입사월,
+to_number(to_char(HIREDATE,'DD'))입사일
+FROM emp;
+
+SELECT ename, hiredate,
+to_char(hiredate,'YYYY')입사년도,
+to_char(hiredate,'MM')월,
+to_char(hiredate,'DD')일
+FROM emp;
+
+SELECT sysdate FROM dual;
+
+SELECT * FROM dual;
+
+SELECT to_char(sysdate,'YYYY,MM,DD')날짜,
+to_char(sysdate,'YYYY.MON.DAY')문자형
+FROM dual;
+
+SELECT ename,
+CASE WHEN sal>2000
+THEN sal
+ELSE 2000
+END revised_salary
+FROM emp;
+
+SELECT * FROM dept;
+
+SELECT loc,
+CASE loc
+WHEN 'NEW YORK' THEN 'east'
+WHEN 'BOSTON' THEN 'east'
+WHEN 'CHICAGO' THEN 'center'
+WHEN 'DALLAS' THEN 'center'
+ELSE 'etc'
+END AS area
+FROM dept;
+
+SELECT loc,
+decode(loc,
+'NEW YORK', 'east',
+'BOSTON','east',
+'DALLAS','center',
+'CHICAGO','center')area
+FROM dept;
+
+SELECT ENAME,
+CASE WHEN SAL>=3000 THEN 'HIGH'
+WHEN SAL>=1000 THEN 'MID'
+ELSE 'LOW'
+END AS SALARY_GRADE
+FROM EMP;
+
+SELECT ENAME, EMPNO, SAL, NVL(COMM,0) FROM EMP e ;
+
+SELECT EMPNO, ENAME, SAL,
+CASE WHEN COMM IS NULL
+THEN 0
+ELSE COMM
+END AS COMMISSION,
+SAL + (CASE WHEN COMM IS NULL
+		THEN 0
+		ELSE COMM
+		END ) RESULT
+FROM EMP
+
+SELECT * FROM EMP e 
+WHERE COMM IS NULL;
+
+SELECT * FROM EMP e 
+WHERE rownum<=5;
+
+SELECT * 
+FROM( 
+	SELECT ename, sal, comm, sal+nvl(comm, 0) salsum
+	FROM emp order BY 4 )
+WHERE rownum<=4;
+
+SELECT * FROM EMP e 
+WHERE sal BETWEEN 1500 AND 2500;
+
+SELECT dname,JOB, 
+	COUNT(*)"TOTAL EMPL",
+	SUM(SAL)"TOTAL SAL"
+FROM EMP, DEPT d 
+WHERE D.DEPTNO  = EMP.DEPTNO 
+GROUP BY DNAME, JOB 
+ORDER BY 1, 2
+
+SELECT DNAME, JOB,
+	COUNT(*)"TOTAL EMPL",
+	SUM(SAL)"TOTAL SAL"
+FROM EMP, DEPT d 
+WHERE D.DEPTNO  = EMP.DEPTNO 
+GROUP BY ROLLUP (DNAME, JOB)
+ORDER BY 1, 2
+
+
+INSERT INTO EMP (EMPNO, ENAME) VALUES('1234','BOB')
+
+SELECT * FROM EMP e
+
+DELETE FROM emp
+WHERE empno='1234'
+
+
 
 
 
